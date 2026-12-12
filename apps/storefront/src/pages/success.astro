@@ -1,0 +1,258 @@
+---
+import "../styles/global.css";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed | ShopMate</title>
+  <meta name="description" content="Your ShopMate order has been successfully placed." />
+  <meta name="theme-color" content="#2563eb" />
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-900">
+
+  <!-- HEADER -->
+
+  <header class="border-b bg-white px-6 py-5 shadow-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between">
+      <a href="/" class="text-3xl font-extrabold text-blue-600">
+        ShopMate<span class="text-gray-900">.</span>
+      </a>
+
+      <a href="/" class="font-medium text-gray-600 hover:text-blue-600">
+        Back to Store
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="flex min-h-[80vh] items-center justify-center px-5 py-12">
+
+    <div class="w-full max-w-2xl rounded-3xl bg-white p-6 text-center shadow-lg sm:p-10">
+
+      <!-- SUCCESS ICON -->
+
+      <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-green-100 text-5xl font-bold text-green-600">
+        &#10003;
+      </div>
+
+      <h1 class="mt-8 text-3xl font-extrabold sm:text-4xl">
+        Thank You for Your Order!
+      </h1>
+
+      <p class="mt-4 text-gray-500">
+        Your order has been recorded successfully.
+        We appreciate your shopping with ShopMate.
+      </p>
+
+      <!-- ORDER DETAILS -->
+
+      <div class="mt-8 rounded-2xl bg-gray-50 p-6 text-left">
+
+        <h2 class="border-b pb-4 text-xl font-bold">
+          Order Details
+        </h2>
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div class="mt-5 space-y-3">
+          <p id="customer-name" class="font-semibold text-gray-800">
+            Customer:
+          </p>
+
+          <p id="customer-email" class="text-gray-600">
+            Email:
+          </p>
+
+          <p id="customer-phone" class="text-gray-600">
+            Phone:
+          </p>
+        </div>
+
+        <!-- ORDERED PRODUCTS -->
+
+        <div class="mt-7 border-t pt-5">
+          <h3 class="text-lg font-bold">
+            Ordered Products
+          </h3>
+
+          <div id="order-items" class="mt-4 space-y-4"></div>
+        </div>
+
+        <!-- TOTAL -->
+
+        <div class="mt-6 flex items-center justify-between border-t pt-5 text-lg font-bold sm:text-xl">
+          <span>Total Paid:</span>
+          <span id="order-total" class="text-blue-600">$0.00</span>
+        </div>
+
+      </div>
+
+      <p class="mt-6 text-sm text-gray-500">
+        Your order information has been saved in this browser.
+      </p>
+
+      <!-- CONTINUE SHOPPING -->
+
+      <a
+        href="/"
+        class="mt-8 inline-block w-full rounded-xl bg-blue-600 px-8 py-4 font-bold text-white shadow-md transition hover:bg-blue-700"
+      >
+        Continue Shopping &rarr;
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="border-t bg-white px-6 py-7 text-center">
+    <h2 class="text-xl font-bold text-blue-600">
+      ShopMate.
+    </h2>
+
+    <p class="mt-2 text-sm text-gray-500">
+      Your Shopping Destination.
+    </p>
+
+    <p class="mt-4 text-xs text-gray-400">
+      &copy; 2026 ShopMate. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- ORDER INFORMATION SCRIPT -->
+
+  <script>
+    const orderItems = document.getElementById("order-items");
+
+    const customerName = document.getElementById("customer-name");
+    const customerEmail = document.getElementById("customer-email");
+    const customerPhone = document.getElementById("customer-phone");
+    const orderTotal = document.getElementById("order-total");
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(amount);
+    }
+
+    function showNoOrderMessage() {
+      const main = document.querySelector("main");
+
+      const container = document.createElement("div");
+      container.className = "w-full max-w-xl rounded-3xl bg-white p-10 text-center shadow-lg";
+
+      const heading = document.createElement("h1");
+      heading.className = "text-3xl font-bold text-gray-900";
+      heading.textContent = "No Order Found";
+
+      const message = document.createElement("p");
+      message.className = "mt-4 text-gray-500";
+      message.textContent = "We couldn't find your order information. Please place an order before visiting this page.";
+
+      const link = document.createElement("a");
+      link.href = "/";
+      link.className = "mt-7 inline-block rounded-xl bg-blue-600 px-8 py-4 font-bold text-white hover:bg-blue-700";
+      link.textContent = "Return to Shop";
+
+      container.append(heading, message, link);
+      main.replaceChildren(container);
+    }
+
+    try {
+
+      // Retrieve saved order
+
+      const savedOrder = localStorage.getItem("shopmate-last-order");
+
+      if (!savedOrder) {
+        throw new Error("No saved order found");
+      }
+
+      const order = JSON.parse(savedOrder);
+
+      // Validate order
+
+      if (
+        !order ||
+        !order.customer ||
+        !Array.isArray(order.items) ||
+        order.items.length === 0
+      ) {
+        throw new Error("Invalid order information");
+      }
+
+      // Display customer information
+
+      customerName.textContent =
+        "Customer: " + (order.customer.name || "Not provided");
+
+      customerEmail.textContent =
+        "Email: " + (order.customer.email || "Not provided");
+
+      customerPhone.textContent =
+        "Phone: " + (order.customer.phone || "Not provided");
+
+      // Display ordered products
+
+      let calculatedTotal = 0;
+
+      order.items.forEach(function(item) {
+
+        const quantity = Number(item.quantity) || 0;
+        const price = Number(item.price) || 0;
+
+        const subtotal = price * quantity;
+
+        calculatedTotal += subtotal;
+
+        const row = document.createElement("div");
+
+        row.className =
+          "flex justify-between gap-4 border-b border-gray-200 pb-3 text-sm text-gray-600 sm:text-base";
+
+        const name = document.createElement("span");
+
+        name.className = "font-medium";
+
+        name.textContent =
+          (item.name || "Product") + " x " + quantity;
+
+        const productPrice = document.createElement("span");
+
+        productPrice.className =
+          "shrink-0 font-semibold text-gray-800";
+
+        productPrice.textContent = formatCurrency(subtotal);
+
+        row.append(name, productPrice);
+
+        orderItems.appendChild(row);
+
+      });
+
+      // Display total
+
+      const total = Number(order.total);
+
+      orderTotal.textContent = formatCurrency(
+        Number.isFinite(total) ? total : calculatedTotal
+      );
+
+    } catch (error) {
+
+      console.error("Order confirmation error:", error);
+
+      showNoOrderMessage();
+
+    }
+  </script>
+
+</body>
+</html>

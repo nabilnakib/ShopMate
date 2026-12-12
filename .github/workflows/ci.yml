@@ -1,0 +1,45 @@
+name: ShopMate CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: shopmate
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d shopmate"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/shopmate?schema=public
+      JWT_SECRET: ci-only-secret-not-used-for-deployment-123456789
+      CORS_ORIGIN: http://localhost:4321,http://localhost:5174,http://localhost:5175
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:syntax
+      - run: pnpm --filter @shopmate/api db:validate
+      - run: pnpm --filter @shopmate/api db:generate
+      - run: pnpm --filter @shopmate/api db:deploy
+      - run: pnpm --filter @shopmate/api typecheck
+      - run: pnpm --filter @shopmate/api build
+      - run: pnpm --filter @shopmate/customer-portal build
+      - run: pnpm --filter admin-portal build
+      - run: pnpm --filter storefront build
