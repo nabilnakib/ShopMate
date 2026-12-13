@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 
+const accountUrl = import.meta.env.PUBLIC_ACCOUNT_URL || "http://localhost:5174/";
+
 const categories = [
   { name: "Audio", label: "Hear every detail", count: "01", image: "/images/headphones.jpg", tone: "violet" },
   { name: "Wearables", label: "Stay in your rhythm", count: "02", image: "/images/smartwatch.jpg", tone: "sand" },
@@ -371,7 +373,7 @@ const money = (amount: number) => "$" + amount.toFixed(2);
         <a href="#story">Our approach</a>
       </div>
       <div class="nav-actions">
-        <a class="account-link" href="http://localhost:5174/">Account <span>↗</span></a>
+        <a class="account-link" href={accountUrl}>Account <span>↗</span></a>
         <button id="cartButton" class="bag-button" type="button" aria-label="Open shopping bag">Bag <span id="cartCount">0</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
         <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" type="button">☰</button>
       </div>
@@ -458,7 +460,7 @@ const money = (amount: number) => "$" + amount.toFixed(2);
 
     <section id="story" class="manifesto-section">
       <div class="manifesto-mark">S<span>®</span></div>
-      <div class="manifesto-copy"><p class="eyebrow">A SMALL NOTE FROM US</p><h2>Less scrolling.<br/><em>More finding.</em></h2><p>We believe the best shopping experience feels a little more human. So we keep the edit focused, the details clear and the help close by — from the first question to the front door.</p><a class="manifesto-link" href="http://localhost:5174/">Get to know your account <span>↗</span></a></div>
+      <div class="manifesto-copy"><p class="eyebrow">A SMALL NOTE FROM US</p><h2>Less scrolling.<br/><em>More finding.</em></h2><p>We believe the best shopping experience feels a little more human. So we keep the edit focused, the details clear and the help close by — from the first question to the front door.</p><a class="manifesto-link" href={accountUrl}>Get to know your account <span>↗</span></a></div>
       <div class="manifesto-aside"><span>SHOPMATE PRINCIPLE Nº 01</span><strong>Keep what<br/>makes sense.</strong><span>QUALITY OVER CLUTTER — ALWAYS.</span></div>
     </section>
 
@@ -471,7 +473,7 @@ const money = (amount: number) => "$" + amount.toFixed(2);
 
   <footer class="site-footer">
     <div class="footer-top"><a class="wordmark footer-wordmark" href="/">shopmate<span>®</span></a><p>Good things for<br/>the everyday.</p><a class="back-top" href="#">Back to top ↑</a></div>
-    <div class="footer-bottom"><span>© 2026 SHOPMATE. ALL RIGHTS RESERVED.</span><div><a href="/checkout">Checkout</a><a href="http://localhost:5174/">My account</a><a href="mailto:support@shopmate.com">Contact</a></div><span>MADE FOR EVERYDAY LIFE.</span></div>
+    <div class="footer-bottom"><span>© 2026 SHOPMATE. ALL RIGHTS RESERVED.</span><div><a href="/checkout">Checkout</a><a href={accountUrl}>My account</a><a href="mailto:support@shopmate.com">Contact</a></div><span>MADE FOR EVERYDAY LIFE.</span></div>
   </footer>
 
   <div id="cartOverlay" class="cart-overlay hidden">
