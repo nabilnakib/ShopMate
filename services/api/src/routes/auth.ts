@@ -5,7 +5,7 @@ import express, {
 } from "express";
 
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import { z } from "zod";
 
 import { prisma } from "../prisma.js";
@@ -105,7 +105,7 @@ router.post(
           role: user.role,
         },
         JWT_SECRET,
-        { expiresIn: process.env.JWT_EXPIRES_IN ?? "15m" }
+        { expiresIn: (process.env.JWT_EXPIRES_IN ?? "15m") as SignOptions["expiresIn"] }
       );
 
       res.status(201).json({
@@ -180,7 +180,7 @@ router.post(
           role: user.role,
         },
         JWT_SECRET,
-        { expiresIn: process.env.JWT_EXPIRES_IN ?? "15m" }
+        { expiresIn: (process.env.JWT_EXPIRES_IN ?? "15m") as SignOptions["expiresIn"] }
       );
 
       const {
